@@ -65,8 +65,7 @@ export class Duck extends GameObject {
 
         // do not resolve if velocities are separating
         if (velAlongNormal < 0) {
-          const impulseMagnitude = 0.9 * velAlongNormal;
-          const impulse = normal.clone().mult(impulseMagnitude);
+          const impulse = normal.clone().mult(0.4 * velAlongNormal);
           this.vel.add(impulse);
           duck.vel.sub(impulse);
         }
